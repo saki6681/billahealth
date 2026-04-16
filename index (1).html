@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BillaHealth — Healthcare Equity</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --deep-teal: #1A5C52;
+    --mid-teal: #2A8C7E;
+    --light-teal: #A8D5CE;
+    --accent-gold: #D4A843;
+    --warm-red: #C0392B;
+    --soft-red: #E8C4BE;
+    --charcoal: #1E2A2A;
+    --muted: #6B7A78;
+    --white: #FFFFFF;
+    --card-bg: #FDFAF4;
+    --border: #D9D1C0;
+    --survey-blue: #2C5F7A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--deep-teal);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    color: var(--cream);
+    font-size: 1.4rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+  }
+  .nav-logo span { color: var(--accent-gold); }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-link {
+    color: var(--light-teal);
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--white);
+    background: rgba(255,255,255,0.12);
+  }
+  .nav-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .profile-dot {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--deep-teal);
+    cursor: pointer;
+  }
+
+  /* PAGES */
+  .page { display: none; padding: 2rem; max-width: 1100px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* DISCLAIMER BANNER */
+  .disclaimer {
+    background: var(--soft-red);
+    border-left: 4px solid var(--warm-red);
+    border-radius: 8px;
+    padding: 0.875rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: #5a1a14;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .disclaimer-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* HOME PAGE */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 3rem 0 2rem;
+  }
+  .hero-text h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.75rem;
+    line-height: 1.15;
+    color: var(--deep-teal);
+    margin-bottom: 1rem;
+  }
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--mid-teal);
+  }
+  .hero-text p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--deep-teal);
+    color: var(--white);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--mid-teal); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--deep-teal);
+    border: 2px solid var(--deep-teal);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--deep-teal); color: var(--white); }
+  .hero-visual {
+    background: var(--deep-teal);
+    border-radius: 16px;
+    padding: 2rem;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: var(--mid-teal);
+    opacity: 0.3;
+  }
+  .hero-stat { margin-bottom: 1.25rem; }
+  .hero-stat .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+  }
+  .hero-stat .label { font-size: 0.85rem; color: var(--light-teal); margin-top: 0.25rem; }
+  .stat-bar { height: 6px; background: rgba(255,255,255,0.15); border-radius: 3px; margin-top: 0.5rem; overflow: hidden; }
+  .stat-bar-fill { height: 100%; background: var(--accent-gold); border-radius: 3px; }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .feature-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .feature-card:hover { border-color: var(--mid-teal); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,92,82,0.12); }
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--light-teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .feature-card h3 { font-size: 1rem; font-weight: 600; color: var(--deep-teal); margin-bottom: 0.4rem; }
+  .feature-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+  /* BIAS EXPLORER */
+  .tool-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--deep-teal);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--deep-teal);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    background: var(--white);
+    color: var(--charcoal);
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--mid-teal);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .generate-btn {
+    width: 100%;
+    background: var(--deep-teal);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .generate-btn:hover { background: var(--mid-teal); }
+  .generate-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .result-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    color: var(--muted);
+    text-align: center;
+    gap: 0.75rem;
+  }
+  .result-empty .big-icon { font-size: 3rem; opacity: 0.4; }
+
+  .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .profile-box { padding: 1rem; border-radius: 8px; border: 1px solid; }
+  .profile-box.patient { background: #EAF4F2; border-color: var(--light-teal); }
+  .profile-box.baseline { background: #F5F0E8; border-color: var(--border); }
+  .profile-box h4 { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.5rem; }
+  .profile-box p { font-size: 0.9rem; color: var(--charcoal); line-height: 1.6; }
+
+  .risk-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .risk-high { background: #fde8e6; color: #9b2c1f; }
+  .risk-med { background: #fef3cd; color: #856404; }
+  .risk-low { background: #d4edda; color: #1a5c2e; }
+
+  .result-section { margin-bottom: 1rem; }
+  .result-section h4 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--deep-teal);
+    margin-bottom: 0.5rem;
+  }
+  .result-section p { font-size: 0.9rem; color: var(--charcoal); line-height: 1.6; }
+  .result-divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+
+  .loading-spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* CHAT PAGE */
+  .chat-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 1.5rem;
+    height: calc(100vh - 120px);
+    margin-top: 1rem;
+  }
+  .chat-sidebar { display: flex; flex-direction: column; gap: 0.75rem; }
+  .chat-sidebar .card { flex: 1; overflow-y: auto; }
+  .chat-main {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .chat-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chat-header h2 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--deep-teal); }
+  .chat-header p { font-size: 0.8rem; color: var(--muted); }
+  .api-key-row {
+    padding: 0.6rem 1.5rem;
+    background: #f0f8f6;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+  }
+  .api-key-row label { color: var(--muted); white-space: nowrap; }
+  .api-key-row input {
+    flex: 1;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    background: var(--white);
+  }
+  .api-key-row input:focus { outline: none; border-color: var(--mid-teal); }
+  .api-status { font-size: 0.75rem; white-space: nowrap; }
+  .api-status.connected { color: #1a7a3a; }
+  .api-status.disconnected { color: var(--muted); }
+
+  .messages-area { flex: 1; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .msg {
+    max-width: 78%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    animation: fadeUp 0.2s ease;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .msg.user {
+    background: var(--deep-teal);
+    color: var(--cream);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .msg.assistant {
+    background: var(--white);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .msg.assistant.typing { color: var(--muted); font-style: italic; }
+  .msg-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .chat-input-row {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+  }
+  .chat-input-row textarea {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    resize: none;
+    max-height: 120px;
+    min-height: 42px;
+    background: var(--white);
+    color: var(--charcoal);
+    transition: border-color 0.2s;
+  }
+  .chat-input-row textarea:focus { outline: none; border-color: var(--mid-teal); }
+  .send-btn {
+    background: var(--deep-teal);
+    color: var(--white);
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .send-btn:hover { background: var(--mid-teal); }
+  .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .suggested-prompts { display: flex; flex-direction: column; gap: 0.4rem; }
+  .suggested-prompt {
+    font-size: 0.82rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--charcoal);
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .suggested-prompt:hover { border-color: var(--mid-teal); background: #eaf4f2; }
+
+  /* RESOURCES */
+  .resources-header { margin-bottom: 2rem; }
+  .resources-header h1 { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--deep-teal); margin-bottom: 0.5rem; }
+  .resources-header p { color: var(--muted); }
+
+  .resource-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .resource-tab {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: transparent;
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .resource-tab.active, .resource-tab:hover {
+    background: var(--deep-teal);
+    border-color: var(--deep-teal);
+    color: var(--white);
+  }
+
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .resource-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: all 0.2s;
+  }
+  .resource-card:hover { border-color: var(--mid-teal); box-shadow: 0 4px 16px rgba(26,92,82,0.08); }
+  .resource-tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+  .tag-report { background: #dbeafe; color: #1e3a8a; }
+  .tag-tool { background: #dcfce7; color: #14532d; }
+  .tag-org { background: #fef3c7; color: #78350f; }
+  .tag-guide { background: #fce7f3; color: #701a48; }
+  .tag-policy { background: #ede9fe; color: #3b0764; }
+  .resource-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--deep-teal); margin-bottom: 0.4rem; }
+  .resource-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.75rem; }
+  .resource-link {
+    font-size: 0.82rem;
+    color: var(--mid-teal);
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .resource-link:hover { text-decoration: underline; }
+
+  /* SURVEY */
+  .survey-header { margin-bottom: 2rem; }
+  .survey-header h1 { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--deep-teal); margin-bottom: 0.5rem; }
+  .survey-header p { color: var(--muted); max-width: 600px; }
+
+  .survey-layout { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; }
+  .survey-form { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; }
+  .survey-section { margin-bottom: 2rem; }
+  .survey-section h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--deep-teal);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .survey-section h3 .section-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--deep-teal);
+    color: var(--cream);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.25rem; }
+  .radio-option, .checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .radio-option:hover, .checkbox-option:hover { border-color: var(--mid-teal); background: #eaf4f2; }
+  .radio-option input, .checkbox-option input { accent-color: var(--mid-teal); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .scale-group { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+  .scale-btn {
+    width: 44px; height: 44px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    color: var(--charcoal);
+  }
+  .scale-btn:hover, .scale-btn.selected {
+    background: var(--deep-teal);
+    border-color: var(--deep-teal);
+    color: var(--white);
+  }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; max-width: 310px; }
+
+  .survey-submit-btn {
+    width: 100%;
+    background: var(--deep-teal);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.2s;
+  }
+  .survey-submit-btn:hover { background: var(--mid-teal); }
+
+  .profile-panel { display: flex; flex-direction: column; gap: 1rem; }
+  .profile-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .profile-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--deep-teal); margin-bottom: 1rem; }
+  .profile-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--deep-teal);
+    color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+  }
+  .profile-item { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  .profile-item:last-child { border-bottom: none; }
+  .profile-item .key { color: var(--muted); }
+  .profile-item .val { font-weight: 500; color: var(--deep-teal); }
+  .profile-empty { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1rem 0; }
+
+  .save-toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--deep-teal);
+    color: var(--white);
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+  }
+  .save-toast.show { opacity: 1; transform: none; }
+
+  /* PAGE TITLE BAR */
+  .page-title { margin-bottom: 1.5rem; }
+  .page-title h1 { font-family: 'DM Serif Display', serif; font-size: 1.75rem; color: var(--deep-teal); }
+  .page-title p { color: var(--muted); margin-top: 0.25rem; font-size: 0.95rem; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .tool-layout { grid-template-columns: 1fr; }
+    .chat-layout { grid-template-columns: 1fr; height: auto; }
+    .survey-layout { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .page { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Billa<span>Health</span></div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('bias')">Bias Explorer</button>
+    <button class="nav-link" onclick="showPage('chat')">Chat</button>
+    <button class="nav-link" onclick="showPage('resources')">Resources</button>
+    <button class="nav-link" onclick="showPage('survey')">My Profile</button>
+  </div>
+  <div class="nav-profile">
+    <div class="profile-dot" onclick="showPage('survey')" id="profileAvatar" title="View profile">?</div>
+  </div>
+</nav>
+
+<div class="save-toast" id="saveToast">✓ Profile saved successfully</div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="disclaimer">
+    <span class="disclaimer-icon">⚠️</span>
+    <span><strong>Educational Tool Only:</strong> BillaHealth is a research and educational platform about healthcare inequity. It does not provide medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider for medical decisions.</span>
+  </div>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Healthcare equity<br>starts with <em>awareness.</em></h1>
+      <p>BillaHealth helps you understand how race, gender, age, and insurance status shape the care patients receive — and what equitable care should look like.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('bias')">Explore Diagnostic Bias →</button>
+        <button class="btn-secondary" onclick="showPage('survey')">Build My Profile</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stat">
+        <div class="num">3.4×</div>
+        <div class="label">Higher maternal mortality rate for Black women vs. white women in the U.S.</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:78%"></div></div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">40%</div>
+        <div class="label">Of Hispanic adults report difficulty communicating with providers due to language barriers</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:40%"></div></div>
+      </div>
+      <div class="hero-stat" style="margin-bottom:0">
+        <div class="num">2×</div>
+        <div class="label">Likelihood that pain in Black patients is undertreated compared to white patients</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:50%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card" onclick="showPage('bias')">
+      <div class="feature-icon">⚖️</div>
+      <h3>Diagnostic Bias Explorer</h3>
+      <p>Enter a patient profile and symptoms to see how the same presentation might be interpreted differently across demographics.</p>
+    </div>
+    <div class="feature-card" onclick="showPage('chat')">
+      <div class="feature-icon">💬</div>
+      <h3>Health Equity Chat</h3>
+      <p>Ask questions about healthcare disparities, bias research, and patient advocacy — powered by AI with your API key.</p>
+    </div>
+    <div class="feature-card" onclick="showPage('resources')">
+      <div class="feature-icon">📚</div>
+      <h3>Resources Library</h3>
+      <p>Curated reports, tools, organizations, and guides focused on eliminating inequity in healthcare systems.</p>
+    </div>
+    <div class="feature-card" onclick="showPage('survey')">
+      <div class="feature-icon">👤</div>
+      <h3>Demographic Profile</h3>
+      <p>Complete a survey to understand how your background intersects with healthcare access and diagnostic patterns.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Disparity Data</h3>
+      <p>Explore visualizations of health outcome gaps across race, gender, geography, and socioeconomic status. (Coming soon)</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏥</div>
+      <h3>Provider Toolkit</h3>
+      <p>Resources for healthcare providers to audit their own practices for bias and implement equitable care protocols. (Coming soon)</p>
+    </div>
+  </div>
+</div>
+
+<!-- BIAS EXPLORER -->
+<div class="page" id="page-bias">
+  <div class="disclaimer">
+    <span class="disclaimer-icon">⚠️</span>
+    <span><strong>Educational Only:</strong> This tool illustrates documented patterns of bias in healthcare. It does not provide medical advice. If you are experiencing a medical emergency, call 911 or go to your nearest emergency room.</span>
+  </div>
+
+  <div class="page-title">
+    <h1>Diagnostic Bias Explorer</h1>
+    <p>See how the same symptoms can be framed differently across patient demographics</p>
+  </div>
+
+  <div class="tool-layout">
+    <div>
+      <div class="card">
+        <h2>Patient Profile</h2>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="b-age" placeholder="e.g. 35" min="1" max="120">
+        </div>
+        <div class="form-group">
+          <label>Race / Ethnicity</label>
+          <select id="b-race">
+            <option value="">Select...</option>
+            <option>Black / African American</option>
+            <option>Latino / Hispanic</option>
+            <option>Asian / Pacific Islander</option>
+            <option>Indigenous / Native American</option>
+            <option>Middle Eastern / North African</option>
+            <option>Multiracial</option>
+            <option>White / European</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sex Assigned at Birth</label>
+          <select id="b-sex">
+            <option value="">Select...</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Intersex</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Gender Identity</label>
+          <select id="b-gender">
+            <option value="">Select...</option>
+            <option>Woman</option>
+            <option>Man</option>
+            <option>Nonbinary</option>
+            <option>Transgender woman</option>
+            <option>Transgender man</option>
+            <option>Gender nonconforming</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Insurance Status</label>
+          <select id="b-insurance">
+            <option value="">Select...</option>
+            <option>Private insurance</option>
+            <option>Medicaid / Medicare</option>
+            <option>Uninsured</option>
+            <option>Underinsured</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Primary Language</label>
+          <select id="b-language">
+            <option value="">Select...</option>
+            <option>English (fluent)</option>
+            <option>English (limited proficiency)</option>
+            <option>Spanish</option>
+            <option>Mandarin / Cantonese</option>
+            <option>Other non-English</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Symptom Category</label>
+          <select id="b-symptom-type">
+            <option value="">Select...</option>
+            <option>Chest pain / cardiac</option>
+            <option>Chronic pain</option>
+            <option>Mental health</option>
+            <option>Reproductive health</option>
+            <option>Neurological</option>
+            <option>Gastrointestinal</option>
+            <option>Respiratory</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Current Symptoms</label>
+          <textarea id="b-symptoms" placeholder="Describe the patient's current symptoms..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea id="b-notes" placeholder="Medical history, social context, etc." style="min-height:60px"></textarea>
+        </div>
+        <button class="generate-btn" onclick="generateBiasComparison()" id="generateBtn">
+          Generate Comparison
+        </button>
+      </div>
+    </div>
+
+    <div id="biasResult">
+      <div class="card">
+        <h2>Comparison Output</h2>
+        <div class="result-empty" id="biasEmpty">
+          <div class="big-icon">⚖️</div>
+          <p style="font-weight:500;color:var(--deep-teal)">Fill out the profile to generate a comparison</p>
+          <p style="font-size:0.82rem">The tool will show how the same symptoms may be interpreted differently based on demographics</p>
+        </div>
+        <div id="biasOutput" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT PAGE -->
+<div class="page" id="page-chat">
+  <div class="disclaimer" style="margin-bottom:1rem">
+    <span class="disclaimer-icon">⚠️</span>
+    <span><strong>Not Medical Advice:</strong> This AI chat is for educational discussion about healthcare equity topics only. Do not use it for personal medical decisions.</span>
+  </div>
+
+  <div class="chat-layout">
+    <div class="chat-sidebar">
+      <div class="card" style="padding:1.25rem">
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--deep-teal);margin-bottom:0.75rem">Suggested Topics</h3>
+        <div class="suggested-prompts" id="suggestedPrompts">
+          <button class="suggested-prompt" onclick="fillPrompt(this.textContent)">What is implicit bias in healthcare?</button>
+          <button class="suggested-prompt" onclick="fillPrompt(this.textContent)">How does race affect pain management?</button>
+          <button class="suggested-prompt" onclick="fillPrompt(this.textContent)">Explain maternal mortality disparities</button>
+          <button class="suggested-prompt" onclick="fillPrompt(this.textContent)">What is the Unequal Treatment report?</button>
+          <button class="suggested-prompt" onclick="fillPrompt(this.textContent)">How can patients advocate for themselves?</button>
+          <button class="suggested-prompt" onclick="fillPrompt(this.textContent)">What are Social Determinants of Health?</button>
+          <button class="suggested-prompt" onclick="fillPrompt(this.textContent)">How does insurance affect diagnosis quality?</button>
+        </div>
+      </div>
+      <div class="card" style="padding:1.25rem">
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--deep-teal);margin-bottom:0.5rem">Context</h3>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem">Add your profile context to personalize responses</p>
+        <button class="btn-secondary" style="font-size:0.82rem;padding:0.5rem 0.75rem;width:100%" onclick="injectProfileContext()">Use My Profile</button>
+      </div>
+    </div>
+
+    <div class="chat-main">
+      <div class="chat-header">
+        <div>
+          <h2>Health Equity Assistant</h2>
+          <p>Powered by OpenAI GPT-4 · Educational use only</p>
+        </div>
+        <button onclick="clearChat()" style="font-size:0.8rem;color:var(--muted);background:none;border:none;cursor:pointer">Clear chat</button>
+      </div>
+      <div class="api-key-row">
+        <label>OpenAI API Key:</label>
+        <input type="password" id="apiKey" placeholder="sk-..." oninput="updateApiStatus()">
+        <span class="api-status disconnected" id="apiStatus">Not connected</span>
+      </div>
+      <div class="messages-area" id="messagesArea">
+        <div class="msg assistant">
+          <div class="msg-label">BillaHealth Assistant</div>
+          Hello! I'm here to help you learn about healthcare equity, diagnostic bias, and health disparities. Ask me anything — like why certain groups face higher rates of misdiagnosis, how social determinants affect health, or how to be a stronger patient advocate. What would you like to explore?
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <textarea id="chatInput" placeholder="Ask about healthcare equity, bias, or disparities..." rows="1" onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" onclick="sendChat()" id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESOURCES PAGE -->
+<div class="page" id="page-resources">
+  <div class="resources-header">
+    <h1>Resources Library</h1>
+    <p>Curated reports, organizations, tools, and guides on healthcare equity and diagnostic bias</p>
+  </div>
+
+  <div class="resource-tabs">
+    <button class="resource-tab active" onclick="filterResources('all', this)">All</button>
+    <button class="resource-tab" onclick="filterResources('report', this)">Reports</button>
+    <button class="resource-tab" onclick="filterResources('org', this)">Organizations</button>
+    <button class="resource-tab" onclick="filterResources('tool', this)">Tools</button>
+    <button class="resource-tab" onclick="filterResources('guide', this)">Guides</button>
+    <button class="resource-tab" onclick="filterResources('policy', this)">Policy</button>
+  </div>
+
+  <div class="resources-grid" id="resourcesGrid"></div>
+</div>
+
+<!-- SURVEY PAGE -->
+<div class="page" id="page-survey">
+  <div class="survey-header">
+    <h1>Demographic Profile Survey</h1>
+    <p>Help us understand your background so BillaHealth can provide more relevant context. Your data is stored locally and never shared.</p>
+  </div>
+
+  <div class="survey-layout">
+    <div class="survey-form">
+      <!-- Section 1: Basic Demographics -->
+      <div class="survey-section">
+        <h3><span class="section-num">1</span> Basic Demographics</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Age Range</label>
+            <select id="s-age">
+              <option value="">Select...</option>
+              <option>18–24</option><option>25–34</option><option>35–44</option>
+              <option>45–54</option><option>55–64</option><option>65+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>State / Region</label>
+            <select id="s-state">
+              <option value="">Select...</option>
+              <option>Northeast</option><option>Southeast</option><option>Midwest</option>
+              <option>Southwest</option><option>West</option><option>Outside U.S.</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Race / Ethnicity (select all that apply)</label>
+          <div class="checkbox-group">
+            <label class="checkbox-option"><input type="checkbox" name="race" value="Black"> Black / African American</label>
+            <label class="checkbox-option"><input type="checkbox" name="race" value="Latino"> Latino / Hispanic</label>
+            <label class="checkbox-option"><input type="checkbox" name="race" value="Asian"> Asian / Pacific Islander</label>
+            <label class="checkbox-option"><input type="checkbox" name="race" value="Indigenous"> Indigenous / Native American</label>
+            <label class="checkbox-option"><input type="checkbox" name="race" value="MENA"> Middle Eastern / North African</label>
+            <label class="checkbox-option"><input type="checkbox" name="race" value="White"> White / European</label>
+            <label class="checkbox-option"><input type="checkbox" name="race" value="Multiracial"> Multiracial</label>
+            <label class="checkbox-option"><input type="checkbox" name="race" value="Other"> Another identity</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Sex Assigned at Birth</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="sex" value="Female"> Female</label>
+              <label class="radio-option"><input type="radio" name="sex" value="Male"> Male</label>
+              <label class="radio-option"><input type="radio" name="sex" value="Intersex"> Intersex</label>
+              <label class="radio-option"><input type="radio" name="sex" value="Prefer not"> Prefer not to say</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Gender Identity</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="gender" value="Woman"> Woman</label>
+              <label class="radio-option"><input type="radio" name="gender" value="Man"> Man</label>
+              <label class="radio-option"><input type="radio" name="gender" value="Nonbinary"> Nonbinary</label>
+              <label class="radio-option"><input type="radio" name="gender" value="Trans woman"> Transgender woman</label>
+              <label class="radio-option"><input type="radio" name="gender" value="Trans man"> Transgender man</label>
+              <label class="radio-option"><input type="radio" name="gender" value="Other"> Another identity</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Socioeconomic -->
+      <div class="survey-section">
+        <h3><span class="section-num">2</span> Socioeconomic Background</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Household Income Range</label>
+            <select id="s-income">
+              <option value="">Select...</option>
+              <option>Under $25,000</option><option>$25,000–$50,000</option>
+              <option>$50,000–$75,000</option><option>$75,000–$100,000</option>
+              <option>Over $100,000</option><option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Education Level</label>
+            <select id="s-education">
+              <option value="">Select...</option>
+              <option>Less than high school</option><option>High school diploma / GED</option>
+              <option>Some college</option><option>Bachelor's degree</option>
+              <option>Graduate / professional degree</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Health Insurance</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="insurance" value="Private"> Private / Employer insurance</label>
+            <label class="radio-option"><input type="radio" name="insurance" value="Medicaid"> Medicaid</label>
+            <label class="radio-option"><input type="radio" name="insurance" value="Medicare"> Medicare</label>
+            <label class="radio-option"><input type="radio" name="insurance" value="Marketplace"> Marketplace / ACA plan</label>
+            <label class="radio-option"><input type="radio" name="insurance" value="Uninsured"> Uninsured</label>
+            <label class="radio-option"><input type="radio" name="insurance" value="Other"> Other</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Primary Language at Home</label>
+          <select id="s-language">
+            <option value="">Select...</option>
+            <option>English</option><option>Spanish</option><option>Mandarin/Cantonese</option>
+            <option>Tagalog</option><option>Vietnamese</option><option>Arabic</option>
+            <option>French</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Section 3: Healthcare Experiences -->
+      <div class="survey-section">
+        <h3><span class="section-num">3</span> Healthcare Experiences</h3>
+        <div class="form-group">
+          <label>How often do you access healthcare?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="access" value="Regularly"> Regularly (annual checkups, preventive care)</label>
+            <label class="radio-option"><input type="radio" name="access" value="When sick"> Only when sick or injured</label>
+            <label class="radio-option"><input type="radio" name="access" value="Emergency only"> Emergency room only</label>
+            <label class="radio-option"><input type="radio" name="access" value="Rarely"> Rarely / cannot afford care</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Have you ever felt your symptoms were dismissed or minimized by a provider?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="dismissed" value="Yes often"> Yes, frequently</label>
+            <label class="radio-option"><input type="radio" name="dismissed" value="Yes once"> Yes, at least once</label>
+            <label class="radio-option"><input type="radio" name="dismissed" value="No"> No</label>
+            <label class="radio-option"><input type="radio" name="dismissed" value="Unsure"> Unsure</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Have you experienced or witnessed what you believe was racially biased care?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="biasExp" value="Yes personally"> Yes, personally experienced</label>
+            <label class="radio-option"><input type="radio" name="biasExp" value="Yes witnessed"> Yes, witnessed it happen to others</label>
+            <label class="radio-option"><input type="radio" name="biasExp" value="No"> No</label>
+            <label class="radio-option"><input type="radio" name="biasExp" value="Unsure"> Unsure / not sure if it was bias</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Rate your trust in the U.S. healthcare system (1 = no trust, 5 = fully trust)</label>
+          <div class="scale-group" id="trustScale">
+            <button class="scale-btn" onclick="selectScale('trust', 1, this)">1</button>
+            <button class="scale-btn" onclick="selectScale('trust', 2, this)">2</button>
+            <button class="scale-btn" onclick="selectScale('trust', 3, this)">3</button>
+            <button class="scale-btn" onclick="selectScale('trust', 4, this)">4</button>
+            <button class="scale-btn" onclick="selectScale('trust', 5, this)">5</button>
+          </div>
+          <div class="scale-labels"><span>No trust</span><span>Fully trust</span></div>
+        </div>
+      </div>
+
+      <!-- Section 4: Chronic Conditions / Health Status -->
+      <div class="survey-section">
+        <h3><span class="section-num">4</span> Health Background <span style="font-size:0.75rem;font-weight:400;color:var(--muted);font-family:'DM Sans',sans-serif">(optional)</span></h3>
+        <div class="form-group">
+          <label>Do you manage any chronic conditions? (select all that apply)</label>
+          <div class="checkbox-group">
+            <label class="checkbox-option"><input type="checkbox" name="chronic" value="Diabetes"> Diabetes / pre-diabetes</label>
+            <label class="checkbox-option"><input type="checkbox" name="chronic" value="Hypertension"> Hypertension / high blood pressure</label>
+            <label class="checkbox-option"><input type="checkbox" name="chronic" value="Heart disease"> Heart disease</label>
+            <label class="checkbox-option"><input type="checkbox" name="chronic" value="Mental health"> Mental health condition</label>
+            <label class="checkbox-option"><input type="checkbox" name="chronic" value="Autoimmune"> Autoimmune condition</label>
+            <label class="checkbox-option"><input type="checkbox" name="chronic" value="Chronic pain"> Chronic pain</label>
+            <label class="checkbox-option"><input type="checkbox" name="chronic" value="None"> None / prefer not to say</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Rate your current overall health (1 = poor, 5 = excellent)</label>
+          <div class="scale-group" id="healthScale">
+            <button class="scale-btn" onclick="selectScale('health', 1, this)">1</button>
+            <button class="scale-btn" onclick="selectScale('health', 2, this)">2</button>
+            <button class="scale-btn" onclick="selectScale('health', 3, this)">3</button>
+            <button class="scale-btn" onclick="selectScale('health', 4, this)">4</button>
+            <button class="scale-btn" onclick="selectScale('health', 5, this)">5</button>
+          </div>
+          <div class="scale-labels"><span>Poor</span><span>Excellent</span></div>
+        </div>
+        <div class="form-group">
+          <label>Anything else you'd like to share?</label>
+          <textarea id="s-notes" placeholder="Optional: any experiences, context, or information you'd like BillaHealth to know..."></textarea>
+        </div>
+      </div>
+
+      <button class="survey-submit-btn" onclick="saveSurvey()">Save Profile →</button>
+    </div>
+
+    <div class="profile-panel">
+      <div class="profile-card">
+        <div class="profile-avatar" id="pa">?</div>
+        <h3 style="text-align:center">Your Profile</h3>
+        <div id="profileDisplay">
+          <div class="profile-empty">Complete the survey to build your profile</div>
+        </div>
+      </div>
+      <div class="profile-card">
+        <h3>Why we ask</h3>
+        <p style="font-size:0.83rem;color:var(--muted);line-height:1.6">Your demographic information helps contextualize the bias patterns most relevant to you. This data stays on your device — it's never uploaded or shared. You can clear it at any time.</p>
+        <button onclick="clearProfile()" style="margin-top:0.75rem;font-size:0.8rem;color:var(--warm-red);background:none;border:none;cursor:pointer;padding:0">Clear saved profile</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== NAVIGATION ====================
+const scaleValues = { trust: 0, health: 0 };
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const links = document.querySelectorAll('.nav-link');
+  const map = { home: 0, bias: 1, chat: 2, resources: 3, survey: 4 };
+  if (map[id] !== undefined) links[map[id]].classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ==================== BIAS EXPLORER ====================
+async function generateBiasComparison() {
+  const age = document.getElementById('b-age').value;
+  const race = document.getElementById('b-race').value;
+  const sex = document.getElementById('b-sex').value;
+  const gender = document.getElementById('b-gender').value;
+  const insurance = document.getElementById('b-insurance').value;
+  const language = document.getElementById('b-language').value;
+  const symptomType = document.getElementById('b-symptom-type').value;
+  const symptoms = document.getElementById('b-symptoms').value;
+  const notes = document.getElementById('b-notes').value;
+
+  if (!race || !symptoms) {
+    alert('Please fill in at least Race/Ethnicity and Current Symptoms.');
+    return;
+  }
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading-spinner"></span> Generating...';
+  document.getElementById('biasEmpty').style.display = 'none';
+  document.getElementById('biasOutput').style.display = 'none';
+
+  const apiKey = document.getElementById('apiKey').value;
+
+  if (!apiKey || !apiKey.startsWith('sk-')) {
+    // Fallback: rule-based demo output
+    await new Promise(r => setTimeout(r, 800));
+    const output = buildRuleBasedComparison(race, sex, gender, age, insurance, language, symptomType, symptoms);
+    document.getElementById('biasOutput').innerHTML = output;
+    document.getElementById('biasOutput').style.display = 'block';
+    btn.disabled = false;
+    btn.innerHTML = 'Generate Comparison';
+    return;
+  }
+
+  try {
+    const prompt = `You are an educational tool about healthcare bias. A patient has the following profile:
+- Age: ${age || 'unspecified'}
+- Race/Ethnicity: ${race}
+- Sex assigned at birth: ${sex || 'unspecified'}
+- Gender identity: ${gender || 'unspecified'}
+- Insurance: ${insurance || 'unspecified'}
+- Primary language: ${language || 'unspecified'}
+- Symptom category: ${symptomType || 'unspecified'}
+- Symptoms: ${symptoms}
+- Additional notes: ${notes || 'none'}
+
+Generate an educational comparison in JSON format with these fields:
+{
+  "patientFraming": "How this patient's symptoms might be framed given their demographics (2-3 sentences, citing known research patterns)",
+  "baselineFraming": "How the same symptoms might be framed for a white male with private insurance (2-3 sentences)",
+  "biasDifference": "Key documented differences in how these demographics affect diagnosis/treatment (2-3 sentences)",
+  "dismissalRisk": "high|medium|low",
+  "dismissalReason": "Brief reason for the dismissal risk rating",
+  "recommendedEscalation": "What care escalation should still occur regardless of bias",
+  "researchBasis": "1-2 sentences citing the research basis for these patterns",
+  "patientAdvocacyTip": "One concrete tip for this patient to advocate for themselves"
+}
+
+Respond ONLY with the JSON object. No markdown, no preamble.`;
+
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+      body: JSON.stringify({ model: 'gpt-4o', max_tokens: 800, messages: [{ role: 'user', content: prompt }] })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message || 'API error');
+    const text = data.choices[0].message.content.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(text);
+    document.getElementById('biasOutput').innerHTML = renderBiasOutput(parsed, race, sex, gender, age, insurance);
+  } catch (e) {
+    const output = buildRuleBasedComparison(race, sex, gender, age, insurance, language, symptomType, symptoms);
+    document.getElementById('biasOutput').innerHTML = output + `<p style="font-size:0.78rem;color:var(--muted);margin-top:1rem">⚠️ API unavailable — showing rule-based demo: ${e.message}</p>`;
+  }
+  
+  document.getElementById('biasOutput').style.display = 'block';
+  btn.disabled = false;
+  btn.innerHTML = 'Generate Comparison';
+}
+
+function renderBiasOutput(data, race, sex, gender, age, insurance) {
+  const riskClass = data.dismissalRisk === 'high' ? 'risk-high' : data.dismissalRisk === 'medium' ? 'risk-med' : 'risk-low';
+  return `
+    <div class="comparison-grid">
+      <div class="profile-box patient">
+        <h4>This Patient</h4>
+        <p>${data.patientFraming}</p>
+      </div>
+      <div class="profile-box baseline">
+        <h4>White Male Baseline</h4>
+        <p>${data.baselineFraming}</p>
+      </div>
+    </div>
+    <hr class="result-divider">
+    <div class="result-section">
+      <h4>Likely Framing Difference</h4>
+      <p>${data.biasDifference}</p>
+    </div>
+    <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1rem">
+      <div>
+        <h4 style="font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--deep-teal);margin-bottom:0.4rem">Dismissal / Delay Risk</h4>
+        <span class="risk-badge ${riskClass}">${data.dismissalRisk?.toUpperCase()} RISK</span>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:0.35rem">${data.dismissalReason}</p>
+      </div>
+    </div>
+    <div class="result-section">
+      <h4>Escalation That Should Still Happen</h4>
+      <p>${data.recommendedEscalation}</p>
+    </div>
+    <hr class="result-divider">
+    <div class="result-section">
+      <h4>Research Basis</h4>
+      <p style="font-style:italic;color:var(--muted)">${data.researchBasis}</p>
+    </div>
+    <div class="result-section" style="background:#eaf4f2;padding:0.875rem;border-radius:8px;border:1px solid var(--light-teal)">
+      <h4 style="color:var(--deep-teal)">Patient Advocacy Tip</h4>
+      <p>${data.patientAdvocacyTip}</p>
+    </div>`;
+}
+
+function buildRuleBasedComparison(race, sex, gender, age, insurance, language, symptomType, symptoms) {
+  const raceText = race || 'this demographic';
+  const isUninsured = insurance === 'Uninsured';
+  const isWoman = sex === 'Female' || gender === 'Woman';
+  const isNonEnglish = language && language !== 'English (fluent)';
+
+  let risk = 'medium';
+  let riskReason = 'Some disparities documented for this demographic combination.';
+  if (race === 'Black / African American' || race === 'Latino / Hispanic') { risk = 'high'; riskReason = 'Extensive research documents higher rates of pain dismissal and delayed diagnosis for this demographic.'; }
+  if (isUninsured) { risk = 'high'; riskReason = 'Uninsured patients face significant access and quality-of-care barriers.'; }
+
+  const riskClass = risk === 'high' ? 'risk-high' : risk === 'medium' ? 'risk-med' : 'risk-low';
+
+  return `
+    <div class="comparison-grid">
+      <div class="profile-box patient">
+        <h4>This Patient (${raceText})</h4>
+        <p>Research indicates ${raceText} patients with these symptoms may face heightened scrutiny around pain medication requests, be more likely to have symptoms attributed to psychological causes, and wait longer for diagnostic workups.${isWoman ? ' Women additionally face "hysteria bias" where somatic symptoms are frequently attributed to anxiety.' : ''}${isUninsured ? ' Uninsured status often leads to minimal diagnostic testing.' : ''}</p>
+      </div>
+      <div class="profile-box baseline">
+        <h4>White Male Baseline</h4>
+        <p>The same symptoms in a white male with private insurance are statistically more likely to trigger immediate diagnostic testing, be taken at face value, receive appropriate pain management, and result in specialist referral without additional friction.</p>
+      </div>
+    </div>
+    <hr class="result-divider">
+    <div class="result-section">
+      <h4>Likely Framing Difference</h4>
+      <p>The documented pattern for ${raceText} patients shows a higher likelihood of symptoms being minimized, attributed to lifestyle factors, or described as "non-specific" — even when objective findings support the patient's account. This is not always conscious bias but reflects systemic patterns in medical education and practice.</p>
+    </div>
+    <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1rem">
+      <div>
+        <h4 style="font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--deep-teal);margin-bottom:0.4rem">Dismissal / Delay Risk</h4>
+        <span class="risk-badge ${riskClass}">${risk.toUpperCase()} RISK</span>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:0.35rem">${riskReason}</p>
+      </div>
+    </div>
+    <div class="result-section">
+      <h4>Escalation That Should Still Happen</h4>
+      <p>Regardless of demographic assumptions, the described symptoms warrant a complete history and physical exam, appropriate imaging or lab work based on symptom category, and a clear follow-up plan communicated to the patient in their preferred language.</p>
+    </div>
+    <hr class="result-divider">
+    <div class="result-section">
+      <h4>Research Basis</h4>
+      <p style="font-style:italic;color:var(--muted)">Based on findings from the Institute of Medicine's "Unequal Treatment" report (2003), pain management disparity research by Hoffman et al., and ongoing documentation by the RWJF Commission to Build a Healthier America.</p>
+    </div>
+    <div class="result-section" style="background:#eaf4f2;padding:0.875rem;border-radius:8px;border:1px solid var(--light-teal)">
+      <h4 style="color:var(--deep-teal)">Patient Advocacy Tip</h4>
+      <p>Bring written documentation of your symptoms, including duration, severity, and impact on daily life. Ask specifically: "What diagnostic tests would you run for a patient presenting with identical symptoms?" If you feel dismissed, request a second opinion — it is your right.</p>
+    </div>`;
+}
+
+// ==================== CHAT ====================
+let chatHistory = [{ role: 'system', content: `You are a knowledgeable, empathetic assistant focused on healthcare equity education. You help users understand diagnostic bias, health disparities by race, gender, insurance status, and other demographic factors. You explain research and policy clearly. You NEVER provide personal medical advice or diagnosis. Always remind users to consult healthcare providers for personal medical decisions. Keep responses concise and educational.` }];
+
+function updateApiStatus() {
+  const key = document.getElementById('apiKey').value;
+  const el = document.getElementById('apiStatus');
+  if (key && key.startsWith('sk-')) {
+    el.textContent = '✓ Connected'; el.className = 'api-status connected';
+  } else {
+    el.textContent = 'Not connected'; el.className = 'api-status disconnected';
+  }
+}
+
+function fillPrompt(text) {
+  document.getElementById('chatInput').value = text;
+  document.getElementById('chatInput').focus();
+}
+
+function handleChatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function clearChat() {
+  chatHistory = [chatHistory[0]];
+  document.getElementById('messagesArea').innerHTML = `<div class="msg assistant"><div class="msg-label">BillaHealth Assistant</div>Chat cleared. What would you like to explore?</div>`;
+}
+
+function injectProfileContext() {
+  const profile = JSON.parse(localStorage.getItem('billaProfile') || '{}');
+  if (!Object.keys(profile).length) { alert('Complete the profile survey first.'); showPage('survey'); return; }
+  const ctx = `For context, I identify as: ${profile.race || 'unspecified'}, ${profile.gender || 'unspecified'}, ${profile.age || 'unspecified'} age group, ${profile.insurance || 'unspecified'} insurance. Please tailor your responses to my background.`;
+  document.getElementById('chatInput').value = ctx;
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const apiKey = document.getElementById('apiKey').value;
+
+  const area = document.getElementById('messagesArea');
+  area.innerHTML += `<div class="msg user">${escHtml(text)}</div>`;
+  input.value = ''; input.style.height = 'auto';
+  area.scrollTop = area.scrollHeight;
+
+  const typingId = 'typing-' + Date.now();
+  area.innerHTML += `<div class="msg assistant typing" id="${typingId}">Thinking...</div>`;
+  area.scrollTop = area.scrollHeight;
+
+  document.getElementById('sendBtn').disabled = true;
+
+  chatHistory.push({ role: 'user', content: text });
+
+  if (!apiKey || !apiKey.startsWith('sk-')) {
+    await new Promise(r => setTimeout(r, 900));
+    const demoReply = getDemoReply(text);
+    document.getElementById(typingId).outerHTML = `<div class="msg assistant"><div class="msg-label">BillaHealth Assistant</div>${demoReply}<p style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem"><em>Demo mode — add an OpenAI API key for full AI responses</em></p></div>`;
+    chatHistory.push({ role: 'assistant', content: demoReply });
+    document.getElementById('sendBtn').disabled = false;
+    area.scrollTop = area.scrollHeight;
+    return;
+  }
+
+  try {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+      body: JSON.stringify({ model: 'gpt-4o', max_tokens: 600, messages: chatHistory })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message);
+    const reply = data.choices[0].message.content;
+    chatHistory.push({ role: 'assistant', content: reply });
+    document.getElementById(typingId).outerHTML = `<div class="msg assistant"><div class="msg-label">BillaHealth Assistant</div>${reply.replace(/\n/g, '<br>')}</div>`;
+  } catch (e) {
+    document.getElementById(typingId).outerHTML = `<div class="msg assistant"><div class="msg-label">Error</div>Unable to reach the API: ${e.message}. Check your API key and try again.</div>`;
+  }
+
+  document.getElementById('sendBtn').disabled = false;
+  area.scrollTop = area.scrollHeight;
+}
+
+function getDemoReply(text) {
+  const t = text.toLowerCase();
+  if (t.includes('implicit bias')) return 'Implicit bias in healthcare refers to unconscious attitudes or stereotypes that affect how providers treat patients. Studies show that even well-intentioned providers hold biases that can influence diagnosis, pain management, and communication — often without awareness. Training programs in implicit bias awareness are one evidence-based intervention.';
+  if (t.includes('pain') || t.includes('pain management')) return 'Research consistently shows that Black patients receive inadequate pain treatment compared to white patients with identical injuries or conditions. A landmark 2016 study found that half of medical residents endorsed false biological beliefs (e.g., "Black skin is thicker") that reduced pain prescriptions. Structural fixes include standardized pain assessment protocols and audit systems.';
+  if (t.includes('maternal') || t.includes('pregnancy')) return 'Black women in the U.S. die from pregnancy-related causes at 3–4x the rate of white women — a gap that persists even after controlling for income and education. Contributing factors include dismissal of reported symptoms, lower rates of specialist referral, and systemic underinvestment in obstetric care in majority-Black communities.';
+  if (t.includes('social determinants')) return 'Social Determinants of Health (SDOH) are non-medical factors — like income, housing, education, and neighborhood safety — that shape up to 80% of health outcomes. The WHO identifies five key domains: economic stability, education, social context, health systems access, and neighborhood/environment. Addressing SDOH requires cross-sector collaboration beyond the clinic.';
+  if (t.includes('advocate') || t.includes('advocacy')) return "Effective patient self-advocacy strategies include: (1) Documenting symptoms in writing before appointments, (2) Asking 'What would you test for if I were a different demographic?', (3) Bringing a support person to appointments, (4) Requesting a second opinion — it is always your right, (5) Filing a formal complaint if you experience discriminatory care.";
+  return "That's an important healthcare equity question. In general, disparities in U.S. healthcare are well-documented across race, gender, insurance status, and geography. Add your OpenAI API key above for a detailed, research-based response tailored to your question.";
+}
+
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ==================== RESOURCES ====================
+const resourcesData = [
+  { type: 'report', title: 'Unequal Treatment (IOM, 2003)', desc: 'The landmark Institute of Medicine report documenting racial and ethnic disparities in healthcare quality across the U.S.', link: 'https://www.ncbi.nlm.nih.gov/books/NBK220358/' },
+  { type: 'org', title: 'Robert Wood Johnson Foundation', desc: 'Funds research and programs to build a Culture of Health and address health equity nationally.', link: 'https://www.rwjf.org/en/building-a-culture-of-health/focus-areas/Features/achieving-health-equity.html' },
+  { type: 'org', title: 'National Medical Association', desc: 'Represents the interests of African American physicians and their patients in the U.S.', link: 'https://www.nmanet.org/' },
+  { type: 'tool', title: 'CDC Health Equity Data', desc: "The CDC's interactive data visualization tools showing disparities across race, ethnicity, and geography.", link: 'https://www.cdc.gov/healthequity/index.html' },
+  { type: 'guide', title: 'Patient Advocate Foundation', desc: 'Resources to help patients navigate access to care, insurance, and treatment — especially for underserved communities.', link: 'https://www.patientadvocate.org/' },
+  { type: 'report', title: 'AHRQ National Healthcare Quality Report', desc: 'Annual federal report tracking quality and access disparities across demographic groups in the U.S. healthcare system.', link: 'https://www.ahrq.gov/research/findings/nhqrdr/index.html' },
+  { type: 'policy', title: 'ACA Section 1557 (Non-Discrimination)', desc: 'Federal law prohibiting discrimination in healthcare based on race, color, national origin, sex, age, or disability.', link: 'https://www.hhs.gov/civil-rights/for-individuals/section-1557/index.html' },
+  { type: 'tool', title: 'Implicit Association Test (IAT)', desc: "Harvard's Project Implicit offers free tests to measure unconscious biases relevant to healthcare providers and patients alike.", link: 'https://implicit.harvard.edu/implicit/' },
+  { type: 'guide', title: 'NAACP Health Program', desc: 'Policy advocacy and community resources focused on closing racial health gaps through systemic change.', link: 'https://naacp.org/find-resources/health' },
+  { type: 'report', title: 'KFF Race & Health Disparities', desc: 'Kaiser Family Foundation polling and data on how race and ethnicity shape health experiences and outcomes in the U.S.', link: 'https://www.kff.org/racial-equity-and-health-policy/' },
+  { type: 'guide', title: 'GLMA (LGBTQ+ Health)', desc: 'Resources addressing the unique health disparities faced by LGBTQ+ patients, including transgender healthcare bias.', link: 'https://www.glma.org/' },
+  { type: 'policy', title: 'CMS Equity Plan for Medicare', desc: "CMS's strategic plan to advance health equity within Medicare and Medicaid programs through data, access, and quality initiatives.", link: 'https://www.cms.gov/about-cms/agency-information/cms-equity' },
+];
+
+function renderResources(filter = 'all') {
+  const grid = document.getElementById('resourcesGrid');
+  const items = filter === 'all' ? resourcesData : resourcesData.filter(r => r.type === filter);
+  grid.innerHTML = items.map(r => `
+    <div class="resource-card" data-type="${r.type}">
+      <span class="resource-tag tag-${r.type}">${r.type.toUpperCase()}</span>
+      <h3>${r.title}</h3>
+      <p>${r.desc}</p>
+      <a href="${r.link}" target="_blank" class="resource-link">Visit resource →</a>
+    </div>`).join('');
+}
+
+function filterResources(type, btn) {
+  document.querySelectorAll('.resource-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderResources(type);
+}
+
+// ==================== SURVEY ====================
+function selectScale(type, val, btn) {
+  const parent = document.getElementById(type + 'Scale');
+  parent.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  scaleValues[type] = val;
+}
+
+function saveSurvey() {
+  const raceChecked = [...document.querySelectorAll('input[name="race"]:checked')].map(i => i.value);
+  const chronicChecked = [...document.querySelectorAll('input[name="chronic"]:checked')].map(i => i.value);
+  const sexVal = document.querySelector('input[name="sex"]:checked')?.value || '';
+  const genderVal = document.querySelector('input[name="gender"]:checked')?.value || '';
+  const insuranceVal = document.querySelector('input[name="insurance"]:checked')?.value || '';
+  const accessVal = document.querySelector('input[name="access"]:checked')?.value || '';
+  const dismissedVal = document.querySelector('input[name="dismissed"]:checked')?.value || '';
+  const biasExpVal = document.querySelector('input[name="biasExp"]:checked')?.value || '';
+
+  const profile = {
+    age: document.getElementById('s-age').value,
+    state: document.getElementById('s-state').value,
+    race: raceChecked.join(', '),
+    sex: sexVal,
+    gender: genderVal,
+    income: document.getElementById('s-income').value,
+    education: document.getElementById('s-education').value,
+    insurance: insuranceVal,
+    language: document.getElementById('s-language').value,
+    access: accessVal,
+    dismissed: dismissedVal,
+    biasExperience: biasExpVal,
+    trustScore: scaleValues.trust,
+    healthScore: scaleValues.health,
+    chronic: chronicChecked.join(', '),
+    notes: document.getElementById('s-notes').value,
+    savedAt: new Date().toLocaleDateString()
+  };
+
+  localStorage.setItem('billaProfile', JSON.stringify(profile));
+  renderProfile(profile);
+  updateProfileAvatar(profile);
+
+  const toast = document.getElementById('saveToast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+function renderProfile(p) {
+  if (!p || !Object.keys(p).length) {
+    document.getElementById('profileDisplay').innerHTML = '<div class="profile-empty">Complete the survey to build your profile</div>';
+    return;
+  }
+  const items = [
+    ['Age', p.age], ['Region', p.state], ['Race/Ethnicity', p.race],
+    ['Gender', p.gender || p.sex], ['Insurance', p.insurance],
+    ['Language', p.language], ['Trust Score', p.trustScore ? `${p.trustScore}/5` : ''],
+    ['Health Score', p.healthScore ? `${p.healthScore}/5` : ''],
+    ['Chronic Conditions', p.chronic], ['Saved', p.savedAt]
+  ].filter(([,v]) => v);
+  document.getElementById('profileDisplay').innerHTML = items.map(([k,v]) =>
+    `<div class="profile-item"><span class="key">${k}</span><span class="val">${v}</span></div>`).join('');
+}
+
+function updateProfileAvatar(p) {
+  const initials = (p.gender || p.sex || '?').charAt(0).toUpperCase();
+  document.getElementById('pa').textContent = initials;
+  document.getElementById('profileAvatar').textContent = initials;
+}
+
+function clearProfile() {
+  if (confirm('Clear your saved profile?')) {
+    localStorage.removeItem('billaProfile');
+    renderProfile({});
+    document.getElementById('pa').textContent = '?';
+    document.getElementById('profileAvatar').textContent = '?';
+  }
+}
+
+// ==================== INIT ====================
+renderResources();
+const saved = JSON.parse(localStorage.getItem('billaProfile') || '{}');
+if (Object.keys(saved).length) { renderProfile(saved); updateProfileAvatar(saved); }
+</script>
+</body>
+</html>
